@@ -1,17 +1,22 @@
 {
-  "installCommand": "npm install --prefix zalsee-estates",
+  "installCommand": "npm ci --prefix zalsee-estates",
   "buildCommand": "npm --prefix zalsee-estates run build",
   "outputDirectory": "zalsee-estates/dist",
   "headers": [
     {
-      "source": "/(images|fonts|css|js)/(.*)",
+      "source": "/manage(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/index.html" }
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -1,0 +1,9 @@
+.env*
+!.env.example
+.vercel/
+.supabase/
+supabase/.temp/
+owner-key.txt
+node_modules/
+dist/
+**/supabase/.temp/

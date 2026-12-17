@@ -1,0 +1,460 @@
+[
+  {
+    "id": 1,
+    "name": "Igyereka Plot",
+    "features": "Residential, surveyed",
+    "idealFor": "First-time home buyers",
+    "location": "Igyereka, Mbarara",
+    "price": 2300000,
+    "size": "27x55",
+    "photos": [
+      "/images/plots/land1.jpg"
+    ],
+    "description": "Affordable residential plot in Igyereka. Perfect for first-time home buyers. Surveyed with clear documentation.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 2,
+    "name": "Ahari Ibiiri Plot",
+    "features": "Residential, road access",
+    "location": "Ahari Ibiiri, Mbarara",
+    "price": 2900000,
+    "size": "25x50",
+    "photos": [
+      "/images/plots/land2.jpg"
+    ],
+    "description": "Well-located plot in Ahari Ibiiri. Great value for money with easy access to main road.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 3,
+    "name": "Nyarubungo Plot A",
+    "features": "Residential, hill view",
+    "idealFor": "Buyers comparing different plot sizes",
+    "location": "Nyarubungo, Mbarara",
+    "price": 3200000,
+    "size": "30x80",
+    "photos": [
+      "/images/plots/land3.jpg"
+    ],
+    "description": "Scenic plot on Nyarubungo with beautiful views. Multiple size options available.",
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "id": 4,
+    "name": "Nyarubungo Plot B",
+    "location": "Nyarubungo, Mbarara",
+    "price": 3200000,
+    "size": "22x85",
+    "photos": [
+      "/images/plots/land4.jpg"
+    ],
+    "description": "Alternative size option in prime Nyarubungo location.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 5,
+    "name": "Kiyenze Plot",
+    "features": "Residential, developing area",
+    "idealFor": "Buyers planning a home in a developing area",
+    "location": "Kiyenze, Mbarara",
+    "price": 3200000,
+    "size": "25x50",
+    "photos": [
+      "/images/plots/land5.jpg"
+    ],
+    "description": "Affordable residential plot in developing Kiyenze area.",
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "id": 6,
+    "name": "Rwendezi Plot",
+    "idealFor": "Buyers who value a good neighbourhood",
+    "location": "Rwendezi, Mbarara",
+    "price": 3300000,
+    "size": "30x55",
+    "photos": [
+      "/images/plots/land6.jpg"
+    ],
+    "description": "Well-positioned plot in Rwendezi with good neighborhood.",
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "id": 7,
+    "name": "Rwenshebashaba Plot",
+    "location": "Rwenshebashaba, Mbarara",
+    "price": 3300000,
+    "size": "25x55",
+    "photos": [
+      "/images/plots/land7.jpg"
+    ],
+    "description": "Affordable plot in growing Rwenshebashaba community.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "Karubanda Plot A",
+    "features": "Residential, prime location",
+    "idealFor": "Residential homes",
+    "location": "Karubanda, Mbarara",
+    "price": 3500000,
+    "size": "25x55",
+    "photos": [
+      "/images/plots/land8.jpg"
+    ],
+    "description": "Prime residential plot in desirable Karubanda area.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 9,
+    "name": "Karubanda Plot B",
+    "idealFor": "Buyers looking for a spacious residential plot",
+    "location": "Karubanda, Mbarara",
+    "price": 4500000,
+    "size": "35x50",
+    "photos": [
+      "/images/plots/land9.jpg"
+    ],
+    "description": "Spacious residential plot in prime Karubanda location.",
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "id": 10,
+    "name": "Karubanda Plot C",
+    "idealFor": "Residential homes",
+    "location": "Karubanda, Mbarara",
+    "price": 4500000,
+    "size": "25x50",
+    "photos": [
+      "/images/plots/land10.jpg"
+    ],
+    "description": "Standard residential plot in Karubanda.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 11,
+    "name": "Igyereka Plot B",
+    "features": "Residential, multiple size options",
+    "location": "Igyereka, Mbarara",
+    "price": 4800000,
+    "size": "30x60",
+    "photos": [
+      "/images/plots/land11.jpg"
+    ],
+    "description": "Multiple size options in popular Igyereka area.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 12,
+    "name": "Igyereka Plot C",
+    "location": "Igyereka, Mbarara",
+    "price": 5500000,
+    "size": "30x105",
+    "photos": [
+      "/images/plots/land12.jpg"
+    ],
+    "description": "Larger plot in Igyereka for more space.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 13,
+    "name": "Igyereka Plot D",
+    "location": "Igyereka, Mbarara",
+    "price": 6000000,
+    "size": "35x105",
+    "photos": [
+      "/images/plots/land13.jpg"
+    ],
+    "description": "Executive size plot in Igyereka.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 14,
+    "name": "Rubeho Plot A",
+    "location": "Rubeho, Mbarara",
+    "price": 5000000,
+    "size": "30x50",
+    "photos": [
+      "/images/plots/land14.jpg"
+    ],
+    "description": "Well-located plot in Rubeho with good dimensions.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 15,
+    "name": "Rubeho Plot B",
+    "location": "Rubeho, Mbarara",
+    "price": 5500000,
+    "size": "25x100",
+    "photos": [
+      "/images/plots/land15.jpg"
+    ],
+    "description": "Longer plot in Rubeho for more flexibility.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 16,
+    "name": "Ahari Ibiiri Large Plot",
+    "location": "Ahari Ibiiri, Mbarara",
+    "price": 6000000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land16.jpg"
+    ],
+    "description": "Spacious plot in Ahari Ibiiri for larger projects.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 17,
+    "name": "Kabaare Kihogo Plot",
+    "location": "Kabaare Kihogo, Mbarara",
+    "price": 5500000,
+    "size": "30x50",
+    "photos": [
+      "/images/plots/land17.jpg"
+    ],
+    "description": "Affordable plot in Kabaare Kihogo area.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 18,
+    "name": "Omukabira Plot",
+    "location": "Omukabira, Mbarara",
+    "price": 6500000,
+    "size": "25x50",
+    "photos": [
+      "/images/plots/land18.jpg"
+    ],
+    "description": "Well-positioned plot in Omukabira.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 19,
+    "name": "Rukuba Plot",
+    "location": "Rukuba, Mbarara",
+    "price": 6500000,
+    "size": "25x50",
+    "photos": [
+      "/images/plots/land19.jpg"
+    ],
+    "description": "Affordable plot in Rukuba area.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 20,
+    "name": "Rwenshebashaba Large Plot",
+    "location": "Rwenshebashaba, Mbarara",
+    "price": 7000000,
+    "size": "25x80",
+    "photos": [
+      "/images/plots/land20.jpg"
+    ],
+    "description": "Larger plot in Rwenshebashaba.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 21,
+    "name": "Rweiziringiro Plot",
+    "location": "Rweiziringiro, Mbarara",
+    "price": 7000000,
+    "size": "30x60",
+    "photos": [
+      "/images/plots/land21.jpg"
+    ],
+    "description": "Well-sized plot in Rweiziringiro.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 22,
+    "name": "Omukabira Kangyeya Plot",
+    "location": "Omukabira Kangyeya, Mbarara",
+    "price": 7500000,
+    "size": "30x80",
+    "photos": [
+      "/images/plots/land22.jpg"
+    ],
+    "description": "Spacious plot in Omukabira Kangyeya.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 23,
+    "name": "Karubanda Large Plot",
+    "location": "Karubanda, Mbarara",
+    "price": 7500000,
+    "size": "25x75",
+    "photos": [
+      "/images/plots/land23.jpg"
+    ],
+    "description": "Large residential plot in Karubanda.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 24,
+    "name": "Masha Mile 1 Plot",
+    "features": "Residential, prime location",
+    "location": "Masha Mile 1, Mbarara",
+    "price": 7800000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land24.jpg"
+    ],
+    "description": "Prime plot in Masha Mile 1.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 25,
+    "name": "Masha Mile 2 Plot",
+    "location": "Masha Mile 2, Mbarara",
+    "price": 7800000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land25.jpg"
+    ],
+    "description": "Excellent plot in Masha Mile 2.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 26,
+    "name": "Aharyemu Plot",
+    "location": "Aharyemu, Mbarara",
+    "price": 7800000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land26.jpg"
+    ],
+    "description": "Spacious plot in Aharyemu.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 27,
+    "name": "Kaberere Town Plot",
+    "location": "Kaberere Town, Mbarara",
+    "price": 8000000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land27.jpg"
+    ],
+    "description": "Commercial-residential plot in Kaberere Town.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 28,
+    "name": "Nyarubungo Executive Plot",
+    "location": "Nyarubungo, Mbarara",
+    "price": 8000000,
+    "size": "55x100",
+    "photos": [
+      "/images/plots/land28.jpg"
+    ],
+    "description": "Executive plot in scenic Nyarubungo.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 29,
+    "name": "Omukafunda Executive Plot",
+    "features": "Executive plot, premium location",
+    "location": "Omukafunda, Mbarara",
+    "price": 10000000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land29.jpg"
+    ],
+    "description": "Premium executive plot in Omukafunda.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 30,
+    "name": "Makenke Executive Plot",
+    "location": "Makenke, Mbarara",
+    "price": 11000000,
+    "size": "60x100",
+    "photos": [
+      "/images/plots/land30.jpg"
+    ],
+    "description": "Spacious executive plot in Makenke.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 31,
+    "name": "Karubanda Executive Plot",
+    "features": "Executive plot",
+    "location": "Karubanda, Mbarara",
+    "price": 11000000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land31.jpg"
+    ],
+    "description": "Prime executive plot in Karubanda.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 32,
+    "name": "Kiyenze Executive Plot",
+    "location": "Kiyenze, Mbarara",
+    "price": 11000000,
+    "size": "60x100",
+    "photos": [
+      "/images/plots/land32.jpg"
+    ],
+    "description": "Large executive plot in Kiyenze.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 33,
+    "name": "Kaberebere Executive Plot",
+    "location": "Kaberebere, Mbarara",
+    "price": 11000000,
+    "size": "50x100",
+    "photos": [
+      "/images/plots/land33.jpg"
+    ],
+    "description": "Premium executive plot in Kaberebere.",
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "id": 34,
+    "name": "Karubanda-Rubeho Border Plot",
+    "location": "Karubanda/Rubeho Border, Mbarara",
+    "price": 12000000,
+    "size": "25x100",
+    "photos": [
+      "/images/plots/land34.jpg"
+    ],
+    "description": "Unique plot on the border of Karubanda and Rubeho.",
+    "status": "Available",
+    "featured": false
+  }
+]

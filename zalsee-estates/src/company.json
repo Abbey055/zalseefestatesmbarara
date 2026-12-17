@@ -1,0 +1,64 @@
+{
+  "headline": "We Buy and Sell Land",
+  "intro": "Find a plot in Mbarara and the surrounding areas. Explore our land, compare prices and arrange a site visit with our team.",
+  "hero": "/images/plots/land3.jpg",
+  "heroSlides": [
+    "/images/plots/land9.jpg",
+    "/images/plots/land5.jpg",
+    "/images/plots/land36.jpg"
+  ],
+  "about": "Zalseef Estates is a land dealing company based in Mbarara, Uganda. We help people find residential and commercial plots, visit potential sites and understand the documentation for each property.",
+  "team": [
+    {
+      "name": "Muhammad Muhumuza",
+      "role": "CEO & Founder",
+      "image": "/images/people/CEO.jpg",
+      "phone": "256708124902"
+    },
+    {
+      "name": "Mr. Muganga Bashiir",
+      "role": "Co-Director",
+      "image": "/images/people/CoDirector.jpg",
+      "phone": "256704623646"
+    },
+    {
+      "name": "Nuwajuna Mackilna",
+      "role": "Office Manager",
+      "image": "/images/people/secretary-hero.jpg",
+      "phone": "256756404286"
+    },
+    {
+      "name": "Kasiime Puis",
+      "role": "Graphic Designer",
+      "image": "/images/people/Graphic_d.jpg",
+      "phone": "256745465955"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Kwesiga Shamirah",
+      "role": "Land Owner Now",
+      "text": "Praised the clear guidance and title-ready plots.",
+      "image": "/images/people/1.jpeg"
+    },
+    {
+      "name": "Mukeshimana Rabia",
+      "role": "From Nyarubungo",
+      "text": "Valued the transparent, straightforward purchasing process.",
+      "image": "/images/people/2.jpeg"
+    },
+    {
+      "name": "Mwebembezi Akwirino",
+      "role": "From Igyereka",
+      "text": "Commended the organized approach and lack of pressure.",
+      "image": "/images/people/agent1.jpg"
+    },
+    {
+      "name": "Ahimbisibwe Jackline",
+      "role": "Nyamitanga",
+      "text": "Highlighted the practical site visits and budget-friendly options.",
+      "image": "/images/people/testimonial-ceo.jpg"
+    }
+  ],
+  "updates": []
+}
