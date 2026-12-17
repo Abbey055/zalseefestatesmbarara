@@ -12,7 +12,7 @@ const visitor = createClient(url, key, {
 });
 let session;
 const admin = () =>
-  (session ??= createClient(url, key, { auth: { detectSessionInUrl: true } }));
+  (session ??= createClient(url, key, { auth: { detectSessionInUrl: false } }));
 const checked = async (promise) => {
   const { data, error } = await promise;
   if (error) throw Error(error.message);
@@ -88,16 +88,10 @@ export async function request(route, body) {
   if (route === "enquiry")
     return checked(visitor.rpc("estate_enquiry", { input: JSON.parse(body) }));
   const client = admin();
-  if (route === "login")
-    return checked(
-      client.auth.signInWithOtp({
-        email: body,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: location.origin + "/manage",
-        },
-      }),
-    );
+  if (route === "login") {
+    await checked(client.auth.signInWithPassword(body));
+    return { ok: true };
+  }
   if (route === "logout")
     return checked(client.auth.signOut({ scope: "local" }));
   if (route === "upload") return upload(client, body);

@@ -18,7 +18,8 @@ import {
   Quote,
   Newspaper,
   RefreshCw,
-  ShieldCheck,
+  Eye,
+  EyeOff,
   ArrowRight,
 } from "lucide-react";
 import { api, cloud, enabled } from "../data/api";
@@ -55,21 +56,25 @@ const add = {
 function Login({ onLogin }) {
   const [error, warn] = useState(""),
     [working, wait] = useState(false),
-    [sent, show] = useState(false);
+    [visible, reveal] = useState(false);
   async function submit(e) {
     e.preventDefault();
+    if (working) return;
+    const form = new FormData(e.currentTarget);
+    const password = form.get("password");
     wait(true);
     warn("");
     try {
-      const value = new FormData(e.currentTarget).get("key").trim();
-      await api("login", value);
-      if (cloud) show(true);
-      else onLogin(await api("owner"));
-    } catch (e) {
+      await api(
+        "login",
+        cloud ? { email: form.get("email").trim(), password } : password.trim(),
+      );
+      onLogin(await api("owner"));
+    } catch (err) {
       warn(
         cloud
-          ? "Unable to send a link. Check the administrator email or try again later."
-          : e.message,
+          ? "Sign-in failed. Check your email and password, then try again."
+          : err.message,
       );
     } finally {
       wait(false);
@@ -77,52 +82,53 @@ function Login({ onLogin }) {
   }
   return (
     <div className="estate loginPage">
-      <div className="loginCover">
-        <Brand />
-        <h1>Estate management</h1>
-      </div>
+      <div className="loginCover" aria-hidden="true" />
       <form onSubmit={submit}>
-        <ShieldCheck size={36} />
-        <h2>Administrator sign in</h2>
-        {sent ? (
+        <Brand />
+        <h1>Administrator sign in</h1>
+        {enabled ? (
           <>
-            <p role="status">
-              Check your inbox and open the secure sign-in link on this device.
-            </p>
-            <button type="button" onClick={() => show(false)}>
-              Try another email
-            </button>
-          </>
-        ) : enabled ? (
-          <>
-            <p>
-              {cloud
-                ? "Enter your registered email to receive a one-time sign-in link."
-                : "Use the owner key for this computer’s local preview."}
-            </p>
-            <label>
-              {cloud ? "Email address" : "Owner key"}
+            {cloud && (
+              <label>
+                Email address
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                />
+              </label>
+            )}
+            <label htmlFor="account-password">
+              {cloud ? "Password" : "Local owner key"}
+            </label>
+            <div className="passwordField">
               <input
-                name="key"
-                type={cloud ? "email" : "password"}
-                autoComplete={cloud ? "email" : "current-password"}
+                id="account-password"
+                name="password"
+                type={visible ? "text" : "password"}
+                autoComplete="current-password"
                 required
               />
-            </label>
+              <button
+                type="button"
+                aria-label={visible ? "Hide password" : "Show password"}
+                onClick={() => reveal((v) => !v)}
+              >
+                {visible ? <EyeOff size={19} /> : <Eye size={19} />}
+              </button>
+            </div>
             {error && <p role="alert">{error}</p>}
             <button className="primary" disabled={working}>
-              {working
-                ? "Please wait…"
-                : cloud
-                  ? "Email sign-in link"
-                  : "Sign in"}
+              {working ? "Signing in…" : "Sign in"}
               <ArrowRight size={17} />
             </button>
           </>
         ) : (
           <p>Management is unavailable on this preview.</p>
         )}
-        <a href="/">Return to website</a>
       </form>
     </div>
   );

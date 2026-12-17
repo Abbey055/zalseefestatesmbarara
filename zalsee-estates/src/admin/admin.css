@@ -98,44 +98,45 @@
   background: white;
 }
 .loginCover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 9%;
   background:
-    linear-gradient(180deg, #052e23cc, transparent 40%, #052e23d9),
+    linear-gradient(170deg, #073f3110, #073f3150),
     url(/images/plots/land3.jpg) center/cover;
 }
-.loginCover h1 {
-  font:
-    700 clamp(40px, 5vw, 74px)/1.1 "Playfair Display Variable",
-    Georgia,
-    serif;
-  max-width: 12ch;
-  color: white;
-}
 .loginPage form {
-  padding: 40px 0;
   width: min(390px, 84%);
   margin: auto;
+  padding: 44px 0;
 }
-.loginPage h2 {
-  font-size: 29px;
-  margin-top: 18px;
+.loginPage form .brand {
+  color: var(--dark);
+  margin-bottom: 42px;
 }
-.loginPage p {
-  font-size: 15px;
-}
-.loginPage form > svg {
+.loginPage form .brand small {
   color: var(--green);
+  font-size: 12px;
+}
+.loginPage form h1 {
+  font-size: clamp(24px, 3vw, 30px);
+  margin-bottom: 30px;
+}
+.loginPage form label {
+  margin-top: 20px;
+}
+.passwordField {
+  position: relative;
+}
+.passwordField input {
+  padding-right: 48px;
+}
+.passwordField button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46px;
 }
 .loginPage .primary {
   width: 100%;
-  margin-top: 20px;
-}
-.loginPage form > a {
-  display: block;
-  margin-top: 35px;
+  margin-top: 26px;
+  min-height: 48px;
 }
 .workspace {
   --side: 233px;
@@ -632,13 +633,14 @@
   }
   .loginPage {
     grid-template-columns: 1fr;
-    grid-template-rows: 180px 1fr;
+    grid-template-rows: clamp(88px, 22svh, 200px) 1fr;
   }
-  .loginCover {
-    padding: 24px;
+  .loginPage form {
+    margin: 0 auto;
+    padding: 34px 0;
   }
-  .loginCover h1 {
-    font-size: 28px;
+  .loginPage form .brand {
+    margin-bottom: 30px;
   }
   .workspace main {
     padding: 22px 4% 55px;
