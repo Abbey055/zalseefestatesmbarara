@@ -120,10 +120,106 @@ function HeroPhotos({ photos }) {
     </div>
   );
 }
-export function Header({ route, company, title }) {
+function PublicLinks({ route, onNavigate }) {
+  return (
+    <nav aria-label="Main navigation">
+      {links.map(([name, url]) => (
+        <a
+          key={url}
+          href={url}
+          aria-current={route === url ? "page" : undefined}
+          onClick={onNavigate}
+        >
+          {name}
+          {onNavigate && <ChevronRight size={17} aria-hidden="true" />}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function PublicNavigation({ route }) {
+  const slot = useRef(null);
+  const drawer = useRef(null);
+  const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const menu = drawer.current;
+    const desktop = window.matchMedia("(min-width: 901px)");
+    function update() {
+      setPinned(slot.current.getBoundingClientRect().top < 0);
+    }
+    function closeOnDesktop() {
+      if (desktop.matches && menu.open) menu.close();
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, []);
+  function close() {
+    drawer.current.close();
+  }
+  return (
+    <div className="navSlot" ref={slot}>
+      <div className={pinned ? "publicBar pinned" : "publicBar"}>
+        <div className="wrap navigation">
+          <Brand />
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-haspopup="dialog"
+            aria-controls="public-drawer"
+            className="toggle"
+            onClick={() => {
+              drawer.current.showModal();
+              setOpen(true);
+            }}
+          >
+            <Menu />
+          </button>
+          <PublicLinks route={route} />
+        </div>
+      </div>
+      <dialog
+        id="public-drawer"
+        className="publicDrawer"
+        ref={drawer}
+        aria-label="Site menu"
+        onClose={() => setOpen(false)}
+        onClick={(event) => {
+          if (
+            event.target === event.currentTarget &&
+            event.clientX < event.currentTarget.getBoundingClientRect().left
+          )
+            close();
+        }}
+      >
+        <div className="drawerTop">
+          <Brand />
+          <button
+            type="button"
+            className="toggle"
+            aria-label="Close menu"
+            onClick={close}
+          >
+            <X />
+          </button>
+        </div>
+        <PublicLinks route={route} onNavigate={close} />
+      </dialog>
+    </div>
+  );
+}
+
+export function Header({ route, company, title }) {
   const home = route === "/";
-  const menuButton = useRef(null);
   const photos = React.useMemo(
     () => [...new Set([company.hero, ...(company.heroSlides ?? [])])],
     [company.hero, company.heroSlides],
@@ -148,41 +244,7 @@ export function Header({ route, company, title }) {
             <Social />
           </div>
         </div>
-        <div
-          className="wrap navigation"
-          onKeyDown={(e) => {
-            if (e.key === "Escape" && open) {
-              setOpen(false);
-              menuButton.current?.focus();
-            }
-          }}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-          }}
-        >
-          <Brand />
-          <button
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            ref={menuButton}
-            aria-controls="public-links"
-            className="toggle"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
-          <nav id="public-links" className={open ? "open" : ""}>
-            {links.map(([name, url]) => (
-              <a
-                key={url}
-                href={url}
-                aria-current={route === url ? "page" : undefined}
-              >
-                {name}
-              </a>
-            ))}
-          </nav>
-        </div>
+        <PublicNavigation route={route} />
         {home ? (
           <div className="wrap hero">
             <div className="heroCopy">

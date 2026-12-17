@@ -130,7 +130,6 @@ footer a:hover {
 .mast {
   position: relative;
   color: white;
-  isolation: isolate;
   background: #17372e;
 }
 .mast:not(.home):before,
@@ -139,7 +138,11 @@ footer a:hover {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+}
+.mast .top,
+.mast .inner {
+  position: relative;
 }
 .mast:not(.home):before {
   background:
@@ -183,12 +186,40 @@ footer a:hover {
       transform 6.3s linear;
   }
 }
+/* Reserve the original space when the bar leaves the document flow. */
+html:has(.navSlot) {
+  scroll-padding-top: 84px;
+}
+.navSlot {
+  height: 104px;
+}
+.publicBar {
+  position: relative;
+  z-index: 20;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.publicBar.pinned {
+  position: fixed;
+  inset: 0 0 auto;
+  background-color: var(--dark);
+  box-shadow: 0 4px 16px #021e1729;
+}
+.publicBar.pinned .navigation {
+  min-height: 76px;
+}
+.publicBar.pinned .brand img {
+  width: 60px;
+}
+.publicBar.pinned .brand {
+  font-size: 21px;
+}
 .navigation {
   justify-content: space-between;
   min-height: 104px;
   padding: 0 10px;
   position: relative;
-  z-index: 4;
 }
 .brand {
   flex: none;
@@ -1119,6 +1150,9 @@ a:focus-visible {
   }
 }
 @media (max-width: 900px) {
+  .navSlot {
+    height: 100px;
+  }
   .navigation {
     min-height: 100px;
     padding: 0;
@@ -1132,33 +1166,107 @@ a:focus-visible {
     width: 29px;
     height: 29px;
   }
-  nav {
-    display: grid;
-    visibility: hidden;
+  .navigation nav {
+    display: none;
+  }
+  html:has(.publicDrawer[open]) {
+    overflow: hidden;
+  }
+  .publicDrawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(86vw, 370px);
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    padding: 0 max(22px, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom)) 22px;
+    border: none;
+    color: white;
+    background: var(--dark);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1),
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .publicDrawer[open] {
+    transform: translateX(0);
+    box-shadow: -10px 0 35px #001c1740;
+  }
+  @supports not (transition-behavior: allow-discrete) {
+    .publicDrawer[open] {
+      animation: drawer-in 0.3s ease-out;
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  .publicDrawer::backdrop {
+    background: #00181294;
     opacity: 0;
-    transform: translateY(-12px);
-    gap: 0;
     transition:
       opacity 0.3s,
-      transform 0.3s,
-      visibility 0.3s;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--dark);
-    padding: 14px 24px;
-    box-shadow: 0 14px 32px #08130a33;
-    z-index: 6;
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
   }
-  nav.open {
-    visibility: visible;
+  .publicDrawer[open]::backdrop {
     opacity: 1;
-    transform: none;
   }
-  nav a {
-    padding: 11px 0;
+  @starting-style {
+    .publicDrawer[open] {
+      transform: translateX(100%);
+    }
+    .publicDrawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .drawerTop {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88px;
+    padding-top: env(safe-area-inset-top);
+    background: var(--dark);
+    border-bottom: 1px solid #ffffff2b;
+  }
+  .drawerTop .toggle {
+    margin-right: -8px;
+  }
+  .drawerTop .brand {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .drawerTop .brand img {
+    width: 50px;
+  }
+  .publicDrawer nav {
+    display: grid;
+    gap: 0;
+    padding-top: 8px;
+  }
+  .publicDrawer nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: clamp(52px, 7.5dvh, 65px);
     font-size: 14px;
+    border-bottom: 1px solid #ffffff19;
+  }
+  .publicDrawer nav svg {
+    opacity: 0.65;
   }
   .top .wrap {
     gap: 12px;
@@ -1249,8 +1357,7 @@ a:focus-visible {
   .visit {
     padding: 60px 0;
     background-image:
-      linear-gradient(#001911a6, #001911bd),
-      url("/images/plots/land5.jpg");
+      linear-gradient(#001911a6, #001911bd), url("/images/plots/land5.jpg");
   }
 
   .people {
