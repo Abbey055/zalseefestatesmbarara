@@ -18,19 +18,28 @@ import {
   Quote,
   Newspaper,
   RefreshCw,
+  CalendarDays,
+  Save,
   Eye,
   EyeOff,
   ArrowRight,
 } from "lucide-react";
 import { api, cloud, enabled } from "../data/api";
-import { Overview, Records, Enquiries, Activity, Media } from "./Panels";
+import {
+  Overview,
+  Records,
+  Enquiries,
+  Activity,
+  Media,
+  statuses,
+} from "./Panels";
 import "./admin.css";
 const labels = {
   overview: "Overview",
-  plots: "Properties",
+  plots: "Plots",
   inbox: "Enquiries",
-  media: "Photo library",
-  activity: "Activity log",
+  media: "Photos",
+  activity: "Recent changes",
   home: "Homepage",
   team: "Our team",
   testimonials: "Testimonials",
@@ -70,12 +79,8 @@ function Login({ onLogin }) {
         cloud ? { email: form.get("email").trim(), password } : password.trim(),
       );
       onLogin(await api("owner"));
-    } catch (err) {
-      warn(
-        cloud
-          ? "Sign-in failed. Check your email and password, then try again."
-          : err.message,
-      );
+    } catch {
+      warn("Sign-in failed. Check your details and try again.");
     } finally {
       wait(false);
     }
@@ -102,7 +107,7 @@ function Login({ onLogin }) {
               </label>
             )}
             <label htmlFor="account-password">
-              {cloud ? "Password" : "Local owner key"}
+              {cloud ? "Password" : "Password for this computer"}
             </label>
             <div className="passwordField">
               <input
@@ -127,13 +132,16 @@ function Login({ onLogin }) {
             </button>
           </>
         ) : (
-          <p>Management is unavailable on this preview.</p>
+          <p>Sign-in is unavailable here.</p>
         )}
       </form>
     </div>
   );
 }
 export default function Owner() {
+  const [band, price] = useState(""),
+    [order, sort] = useState(""),
+    [dirty, setDirty] = useState(false);
   const [data, setData] = useState(),
     [tab, change] = useState("overview"),
     [search, find] = useState(""),
@@ -160,7 +168,7 @@ export default function Owner() {
             if (active) setData(d);
           })
           .catch(() => {
-            if (active) warn("Refresh to check your connection and session.");
+            if (active) warn("Couldn’t check for changes. Please try again.");
           });
     }, 60000);
     return () => {
@@ -168,10 +176,32 @@ export default function Owner() {
       clearInterval(id);
     };
   }, [data, item, busy]);
+  useEffect(() => {
+    if (!menu) return;
+    const desktop = window.matchMedia("(min-width: 991px)");
+    function dismiss(e) {
+      if (e.key === "Escape" || desktop.matches) setMenu(false);
+    }
+    window.addEventListener("keydown", dismiss);
+    desktop.addEventListener("change", dismiss);
+    return () => {
+      window.removeEventListener("keydown", dismiss);
+      desktop.removeEventListener("change", dismiss);
+    };
+  }, [menu]);
+  useEffect(() => {
+    if (!dirty) return;
+    function leaving(e) {
+      e.preventDefault();
+      e.returnValue = true;
+    }
+    window.addEventListener("beforeunload", leaving);
+    return () => window.removeEventListener("beforeunload", leaving);
+  }, [dirty]);
   if (data === undefined)
     return (
       <div className="wrap space" role="status">
-        Opening workspace…
+        Opening Zalseef Estates…
       </div>
     );
   if (!data) return <Login onLogin={setData} />;
@@ -201,6 +231,12 @@ export default function Owner() {
                 ? { role: "", text: "" }
                 : { text: "" }),
           };
+    if (target !== tab) {
+      filter("All");
+      sort("");
+      price("");
+      find("");
+    }
     change(target);
     index(i);
     edit(
@@ -218,15 +254,25 @@ export default function Owner() {
     warn("");
     window.scrollTo(0, 0);
   }
+  function canLeave() {
+    return !dirty || confirm("Leave without saving your changes?");
+  }
   function close() {
+    if (!canLeave()) return;
+    setDirty(false);
     edit(null);
     warn("");
     notify("");
   }
   function changeTab(k) {
-    close();
+    setDirty(false);
+    edit(null);
+    warn("");
+    notify("");
     setMenu(false);
     filter("All");
+    sort("");
+    price("");
     window.scrollTo(0, 0);
     change(k);
     find("");
@@ -238,10 +284,28 @@ export default function Owner() {
   async function save(remove = false) {
     if (
       remove &&
-      !confirm("Delete this record from the website? This cannot be undone.")
+      !confirm(
+        "Delete " + list[idx].name + " from the website? You cannot undo this.",
+      )
     )
       return;
+    if (!remove) {
+      if (
+        plots &&
+        !["Draft", "Archived"].includes(item.status) &&
+        !item.photos.length
+      )
+        return warn("Add a photo before showing this plot on the website.");
+      if (!plots && !home && !item.image)
+        return warn("Choose a photo before saving.");
+      if (
+        tab === "team" &&
+        !/^\d{9,15}$/.test(item.phone.replace(/[\s+()-]/g, ""))
+      )
+        return warn("Enter the phone number with its country code.");
+    }
     wait(true);
+    notify("");
     warn("");
     try {
       const next = structuredClone({
@@ -252,23 +316,39 @@ export default function Owner() {
       if (home) next.company = item;
       else {
         const rows = plots ? next.plots : next.company[tab];
+        const entry =
+          tab === "team"
+            ? { ...item, phone: item.phone.replace(/[\s+()-]/g, "") }
+            : item;
         if (remove) rows.splice(idx, 1);
-        else if (idx === -1) rows.unshift(item);
-        else rows[idx] = item;
+        else if (idx === -1) rows.unshift(entry);
+        else rows[idx] = entry;
       }
       const result = await api("owner", JSON.stringify(next));
       setData(result);
+      setDirty(false);
+      filter("All");
+      price("");
+      sort("");
       edit(home ? result.company : null);
       find("");
-      notify(remove ? "Record deleted." : "Changes saved.");
+      notify(remove ? "Removed from the website." : "Changes saved.");
       window.scrollTo(0, 0);
     } catch (e) {
-      warn(e.message);
+      warn(
+        /Another edit/.test(e.message)
+          ? "Someone else saved changes. Reopen this page before editing again."
+          : /sign in|session|unauthorized/i.test(e.message)
+            ? "Please sign in again to save changes."
+            : "Couldn’t save. Check the details and your connection, then try again.",
+      );
     } finally {
       wait(false);
     }
   }
   function patch(k, v) {
+    setDirty(true);
+    warn("");
     edit((prev) => ({ ...prev, [k]: v }));
     notify("");
   }
@@ -303,6 +383,8 @@ export default function Owner() {
         : [item.image].filter(Boolean)
     : [];
   function setPictures([first, ...rest]) {
+    setDirty(true);
+    warn("");
     if (home) edit((prev) => ({ ...prev, hero: first, heroSlides: rest }));
     else patch("photos", first ? [first, ...rest] : []);
     notify("");
@@ -316,6 +398,7 @@ export default function Owner() {
       for (const [i, file] of files.entries()) {
         notify("Uploading photo " + (i + 1) + " of " + files.length + "…");
         const { image } = await api("upload", file);
+        setDirty(true);
         edit((prev) =>
           plots
             ? { ...prev, photos: [...prev.photos, image] }
@@ -324,8 +407,8 @@ export default function Owner() {
               : { ...prev, image },
         );
       }
-    } catch (err) {
-      warn(err.message);
+    } catch {
+      warn("Couldn’t add that photo. Try a smaller JPEG or PNG photo.");
     } finally {
       notify("");
       wait(false);
@@ -333,6 +416,8 @@ export default function Owner() {
   }
 
   async function action(route, body) {
+    if (route === "logout" && !canLeave()) return;
+    if (route === "logout") setDirty(false);
     wait(true);
     warn("");
     notify("");
@@ -344,18 +429,22 @@ export default function Owner() {
         notify(route === "stage" ? "Enquiry updated." : "Up to date.");
       }
     } catch (e) {
-      warn(e.message);
+      if (route === "logout") setDirty(dirty);
+      warn("Couldn’t finish. Check your connection and try again.");
     } finally {
       wait(false);
     }
   }
   const inbox = data.enquiries.filter((e) => e.stage === "New").length;
-  const go = (key, state = "All") => {
+  const go = (key, state = "All", order = "", band = "") => {
+    if (!canLeave()) return;
     changeTab(key);
     filter(state);
+    sort(order);
+    price(band);
   };
   return (
-    <div className="estate workspace">
+    <div className={"estate workspace" + (menu ? " menuOpen" : "")}>
       {menu && (
         <button
           className="shade"
@@ -363,7 +452,7 @@ export default function Owner() {
           onClick={() => setMenu(false)}
         />
       )}
-      <aside className={menu ? "shown" : ""}>
+      <aside id="ownerMenu" className={menu ? "shown" : ""}>
         <div className="row">
           <Brand />
           <button
@@ -378,8 +467,8 @@ export default function Owner() {
           const Icon = icons[key];
           return (
             <React.Fragment key={key}>
-              {key === "overview" && <small>Workspace</small>}
-              {key === "home" && <small>Website</small>}
+              {key === "overview" && <small>Land &amp; customers</small>}
+              {key === "home" && <small>Website content</small>}
               <button
                 aria-current={tab === key ? "page" : undefined}
                 disabled={busy}
@@ -401,55 +490,71 @@ export default function Owner() {
           Sign out
         </button>
       </aside>
-      <div className="desk">
+      <div className="desk" inert={menu}>
         <div className="bar">
+          <Brand />
+          <span className="today">
+            <CalendarDays size={16} />
+            {new Date().toLocaleDateString("en-GB", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "Africa/Kampala",
+            })}
+          </span>
+          {!item && (
+            <button
+              disabled={busy}
+              onClick={() => action("owner")}
+              aria-label="Refresh"
+              title="Refresh"
+            >
+              <RefreshCw size={17} />
+              <span>Refresh</span>
+            </button>
+          )}
+          <a href="/" target="_blank" rel="noreferrer">
+            View website <ExternalLink size={15} />
+          </a>
           <button
             className="menu"
             aria-label="Open menu"
+            aria-controls="ownerMenu"
+            aria-expanded={menu}
             onClick={() => setMenu(true)}
           >
             <Menu />
           </button>
-          <span className="sync">{cloud ? "Supabase" : "Local preview"}</span>
-          {!item && (
-            <button
-              aria-label="Refresh data"
-              disabled={busy}
-              onClick={() => action("owner")}
-            >
-              <RefreshCw size={17} />
-            </button>
-          )}
-          <a href="/" target="_blank" rel="noreferrer">
-            View site <ExternalLink size={15} />
-          </a>
-          <span className="avatar">ZE</span>
         </div>
         <main>
           <div className="heading row">
-            <div>
-              <h1>{labels[tab]}</h1>
-              <small>
-                {new Date().toLocaleDateString("en-GB", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                  timeZone: "Africa/Kampala",
-                })}
-              </small>
-            </div>
+            <h1>
+              {item && !home
+                ? (idx === -1 ? "Add " : "Edit ") + add[tab]
+                : labels[tab]}
+            </h1>
             {!item && (add[tab] || tab === "overview") && (
               <button
                 className="primary"
+                disabled={busy}
                 onClick={() => open(-1, tab === "overview" ? "plots" : tab)}
               >
                 <Plus size={18} />
                 Add {add[tab] || "plot"}
               </button>
             )}
+            {item && (
+              <button
+                className="cancel"
+                disabled={busy}
+                onClick={() => (home ? go("overview") : close())}
+              >
+                Cancel
+              </button>
+            )}
           </div>
-          {message && <p role="status">{message}</p>}
+          {message && (!item || !busy) && <p role="status">{message}</p>}
           {!item && error && <p role="alert">{error}</p>}
           {item ? (
             <form
@@ -460,16 +565,6 @@ export default function Owner() {
               }}
             >
               <fieldset disabled={busy}>
-                <div className="row">
-                  <h3>
-                    {idx === -1 ? "Add" : "Edit"} · {labels[tab]}
-                  </h3>
-                  {!home && (
-                    <button type="button" onClick={close}>
-                      Cancel
-                    </button>
-                  )}
-                </div>
                 {home ? (
                   <>
                     {field("headline", "Main headline")}
@@ -500,10 +595,7 @@ export default function Owner() {
                         >
                           {[
                             "Draft",
-                            "Available",
-                            "Reserved",
-                            "Sold",
-                            "Archived",
+                            ...statuses.filter((s) => s !== "Draft"),
                           ].map((s) => (
                             <option key={s}>{s}</option>
                           ))}
@@ -544,11 +636,7 @@ export default function Owner() {
                 {tab === "team" && (
                   <>
                     {field("role", "Role")}
-                    {field(
-                      "phone",
-                      "Phone including country code, digits only",
-                      "tel",
-                    )}
+                    {field("phone", "Phone with country code", "tel")}
                   </>
                 )}
                 {tab === "testimonials" &&
@@ -561,9 +649,9 @@ export default function Owner() {
                   )}
                 <label>
                   {plots
-                    ? "Add photos · first photo is the cover"
+                    ? "Add plot photos"
                     : home
-                      ? "Add homepage photos · first photo is the cover"
+                      ? "Add homepage photos"
                       : "Choose a photo"}
                   <input
                     type="file"
@@ -572,9 +660,13 @@ export default function Owner() {
                     onChange={upload}
                   />
                 </label>
+                {busy && message && <p role="status">{message}</p>}
                 <div className="pictures">
                   {pictures.map((pic, i) => (
                     <div key={pic}>
+                      {(plots || home) && i === 0 && (
+                        <strong className="coverLabel">Main photo</strong>
+                      )}
                       <img src={pic} alt={"Image " + (i + 1)} />
                       {(plots || home) && (
                         <div className="row">
@@ -588,7 +680,7 @@ export default function Owner() {
                                 ])
                               }
                             >
-                              <ArrowUp size={16} /> Cover
+                              <ArrowUp size={16} /> Set as main
                             </button>
                           )}
                           <button
@@ -613,9 +705,10 @@ export default function Owner() {
                   </small>
                 )}
                 {error && <p role="alert">{error}</p>}
-                <div className="row">
-                  <button className="primary">
-                    {busy ? "Working…" : "Save changes"}
+                <div className="row saveRow">
+                  <button type="submit" className="primary">
+                    <Save size={17} />
+                    {busy ? "Please wait…" : "Save changes"}
                   </button>
                   {plots &&
                     idx >= 0 &&
@@ -648,7 +741,20 @@ export default function Owner() {
             <Activity data={data} />
           ) : (
             <Records
-              {...{ list, data, open, plots, status, filter, search, find }}
+              {...{
+                list,
+                data,
+                open,
+                plots,
+                status,
+                filter,
+                search,
+                find,
+                band,
+                price,
+                order,
+                sort,
+              }}
             />
           )}
         </main>

@@ -83,6 +83,18 @@ export function validate({ company, plots }) {
   );
 }
 
+const changeNames = {
+  plotsLeft: "plots left",
+  idealFor: "suggested uses",
+  featured: "homepage feature",
+  hero: "main homepage photo",
+  heroSlides: "homepage photos",
+  intro: "introduction",
+  about: "company description",
+  team: "team members",
+  updates: "news",
+  size: "plot size",
+};
 export function summary(before, after) {
   const deltas = [];
   for (const p of after.plots) {
@@ -107,7 +119,7 @@ export function summary(before, after) {
                   p.price.toLocaleString("en-UG")
                 : key === "status"
                   ? old.status + " → " + p.status
-                  : key,
+                  : "updated " + (changeNames[key] || key),
             )
             .join(", "),
       );
@@ -117,7 +129,7 @@ export function summary(before, after) {
       deltas.push("Deleted " + p.name);
   for (const k of Object.keys(after.company))
     if (JSON.stringify(before.company[k]) !== JSON.stringify(after.company[k]))
-      deltas.push("Updated " + k);
+      deltas.push("Updated " + (changeNames[k] || k));
   return deltas.join(" · ").slice(0, 500) || "Saved website";
 }
 export function snapshot({ plots, company, version }) {
