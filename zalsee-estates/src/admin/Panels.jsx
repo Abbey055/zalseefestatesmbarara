@@ -467,7 +467,7 @@ export function Media({ data, open }) {
       {!shown.length && <p>No photos found.</p>}
       <div className="library">
         {shown.map(({ src, name, tab, i }, n) => (
-          <button key={n} onClick={() => open(i, tab)}>
+          <button key={n} data-category={tab} onClick={() => open(i, tab)}>
             <img src={src} alt="" loading="lazy" />
             {name}
           </button>

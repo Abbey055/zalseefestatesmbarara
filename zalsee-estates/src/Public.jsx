@@ -16,6 +16,8 @@ import {
   MapPin,
   Share2,
   SlidersHorizontal,
+  Expand,
+  X,
 } from "lucide-react";
 import {
   Label,
@@ -94,6 +96,46 @@ function Featured({ plots }) {
     </section>
   );
 }
+function UpdateCard({ update: { image, name, text } }) {
+  const viewer = React.useRef(null);
+  return (
+    <article>
+      <button
+        className="posterPreview"
+        aria-haspopup="dialog"
+        aria-label={`View full poster for ${name}`}
+        onClick={() => viewer.current.showModal()}
+      >
+        <img loading="lazy" src={image} alt="" />
+        <span>
+          <Expand size={16} /> View poster
+        </span>
+      </button>
+      <dialog
+        ref={viewer}
+        className="posterViewer"
+        aria-label={name}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) viewer.current.close();
+        }}
+      >
+        <button
+          onClick={() => viewer.current.close()}
+          aria-label="Close poster"
+        >
+          <X />
+        </button>
+        <img loading="lazy" src={image} alt={name} />
+      </dialog>
+      <div className="updateCopy">
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <CTA href={`/contact?update=${encodeURIComponent(name)}`}>Enquire</CTA>
+      </div>
+    </article>
+  );
+}
+
 export function Home({ company, plots }) {
   return (
     <>
@@ -121,24 +163,22 @@ export function Home({ company, plots }) {
       <Featured plots={plots} />
       <Services />
       <Testimonials list={company.testimonials} />
-      {company.updates.length > 0 ? (
-        <section className="wrap space">
+      {company.updates.length > 0 && (
+        <section
+          id="updates"
+          className="wrap space"
+          aria-labelledby="updatesTitle"
+        >
           <Label>From Zalseef Estates</Label>
-          <h2>Latest news</h2>
+          <h2 id="updatesTitle">News &amp; updates</h2>
           <div className="three updates">
             {company.updates.map((u, i) => (
-              <article key={i}>
-                <img loading="lazy" src={u.image} alt={u.name} />
-                <h3>{u.name}</h3>
-                <p>{u.text}</p>
-                <CTA href="/contact">Enquire</CTA>
-              </article>
+              <UpdateCard key={i} update={u} />
             ))}
           </div>
         </section>
-      ) : (
-        <Team list={company.team} />
       )}
+      <Team list={company.team} />
     </>
   );
 }
@@ -465,7 +505,7 @@ function ContactField({ icon: Icon, label, multiline, ...props }) {
   );
 }
 
-export function Contact({ sell }) {
+export function Contact({ sell, updates = [] }) {
   const subject = sell
     ? "Sell my land"
     : {
@@ -473,7 +513,9 @@ export function Contact({ sell }) {
         payment: "Payment plans",
         "list-land": "Sell my land",
         "submit-property": "Sell my land",
-      }[urlParams.get("request")] || "";
+      }[urlParams.get("request")] ||
+      updates.find((u) => u.name === urlParams.get("update"))?.name ||
+      "";
   const [feedback, feedbackSet] = React.useState("");
   const note = enabled
     ? "Submitting saves your enquiry with Zalseef and opens WhatsApp for review."

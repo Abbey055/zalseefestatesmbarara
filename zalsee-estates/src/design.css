@@ -874,16 +874,86 @@ footer h3 {
 .footerGrid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.people img,
-.updates img {
+.people img {
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
   object-position: 50% 18%;
   margin-bottom: 18px;
 }
-.updates img {
+#updates {
+  text-align: center;
+  padding-bottom: 0;
+}
+.updates article,
+.updateCopy {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.updates article {
+  border: 1px solid var(--line);
+}
+.posterPreview {
+  background: var(--pale);
+  cursor: zoom-in;
+}
+.posterPreview img {
+  width: 100%;
+  aspect-ratio: 4/5;
   object-fit: contain;
+}
+.posterPreview span,
+.posterViewer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--dark);
+}
+.posterPreview:is(:hover, :focus-visible) span,
+.posterViewer button {
+  background: var(--dark);
+  color: white;
+}
+.posterViewer {
+  border: none;
+  padding: 0;
+  max-width: 94vw;
+  max-height: 96dvh;
+  background: var(--dark);
+}
+.posterViewer::backdrop {
+  background: #021b16e6;
+}
+.posterViewer button {
+  width: 44px;
+  margin-left: auto;
+}
+.posterViewer img {
+  max-height: calc(96dvh - 44px);
+  width: auto;
+}
+html:has(.posterViewer[open]) {
+  overflow: hidden;
+}
+.updateCopy {
+  padding: clamp(18px, 2vw, 28px);
+  align-items: flex-start;
+  flex: 1;
+}
+.updateCopy p {
+  margin-top: 0;
+}
+.updateCopy .cta {
+  margin-top: auto;
+}
+@media (max-width: 680px) {
+  .posterPreview img {
+    aspect-ratio: auto;
+  }
 }
 .people h3 {
   font-size: 21px;

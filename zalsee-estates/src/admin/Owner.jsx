@@ -661,7 +661,7 @@ export default function Owner() {
                   />
                 </label>
                 {busy && message && <p role="status">{message}</p>}
-                <div className="pictures">
+                <div className="pictures" data-category={tab}>
                   {pictures.map((pic, i) => (
                     <div key={pic}>
                       {(plots || home) && i === 0 && (

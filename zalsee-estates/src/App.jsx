@@ -54,8 +54,8 @@ function Site() {
   const loaded = Boolean(data);
   useEffect(() => {
     if (!loaded) return;
-    if (location.hash === "#featured-properties")
-      document.getElementById("featured-properties")?.scrollIntoView();
+    if (["#featured-properties", "#updates"].includes(location.hash))
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     if (!window.IntersectionObserver) return;
     const elements = document.querySelectorAll(
       "main .aboutStory > *,main .guideGrid, main .vision, main .services > *, main .feature, main .quoteCard, main .people > *, main .updates > *, main .visit .wrap",
@@ -146,7 +146,7 @@ function Site() {
         <Contact sell />
       </Information>
     ),
-    "/contact": <Contact />,
+    "/contact": <Contact updates={company.updates} />,
     "/payment": <Payment />,
   };
   return (

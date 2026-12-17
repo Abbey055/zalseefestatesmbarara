@@ -445,10 +445,9 @@
   text-align: left;
   gap: 12px;
   width: 100%;
-  grid-template-columns: 65px minmax(130px, 1fr) minmax(124px, 16%) minmax(
-      83px,
-      12%
-    ) minmax(44px, 7%) minmax(84px, 13%) 18px;
+  grid-template-columns:
+    65px minmax(130px, 1fr) minmax(124px, 16%) minmax(83px, 12%)
+    minmax(44px, 7%) minmax(84px, 13%) 18px;
 }
 .columnNames {
   padding: 10px 0;
@@ -596,6 +595,12 @@
   aspect-ratio: 1.5;
   object-fit: cover;
   margin-bottom: 7px;
+}
+.library [data-category="updates"] img,
+.pictures[data-category="updates"] img {
+  aspect-ratio: 4/5;
+  object-fit: contain;
+  background: var(--pale);
 }
 .library button {
   text-align: left;
